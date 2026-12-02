@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARIVYON</title>
+<meta name="theme-color" content="#0a1017">
+<meta name="application-name" content="ARIVYON">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ARIVYON">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#0a1017;--cd:#121b26;--ln:#22313f;--tx:#e9eff6;--mu:#8ea1b4;--ok:#2ee59d;--wn:#ffb020;--er:#ff3b4e;--ac:#4cc3ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:12px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right));padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:12px;margin:2px 0 12px}.brand img{border-radius:11px;display:block;border:1px solid var(--ln)}.brand h1{margin:0;letter-spacing:.14em}.brand small{color:var(--mu)}
+h1{font-size:19px;margin:2px 0 10px}
+h2{font-size:14px;margin:0 0 8px;color:var(--mu);font-weight:600}
+button,select{font:inherit;color:var(--tx);background:#1b2836;border:1px solid var(--ln);border-radius:10px;padding:8px 12px;min-height:38px}
+button:active{background:#25384c}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;min-width:0}
+.main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.err{background:#4a1520;border:1px solid var(--er);padding:10px;border-radius:10px;margin-bottom:10px}
+.vp{position:relative;height:360px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#18283a,#0b121a)}
+.vp canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.vp.flash{animation:fl 1s infinite}
+@keyframes fl{50%{box-shadow:inset 0 0 60px 8px rgba(255,59,78,.65)}}
+.chip{position:absolute;left:10px;top:10px;padding:5px 11px;border-radius:20px;font-weight:700;background:rgba(0,0,0,.55);border:1px solid var(--ok);color:var(--ok)}
+.chip.wn{border-color:var(--wn);color:var(--wn)}.chip.er{border-color:var(--er);color:var(--er)}
+.rec{position:absolute;right:10px;top:10px;padding:5px 10px;border-radius:20px;background:rgba(0,0,0,.6);color:var(--er);font-weight:700}
+.sname{position:absolute;left:10px;bottom:8px;color:var(--mu);font-size:12px;right:10px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.bar{flex:1 1 120px;height:8px;background:#0d151d;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ac)}
+.ecg{display:block;width:100%;height:110px;border-radius:8px;background-color:#07100c;background-image:linear-gradient(rgba(46,229,157,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(46,229,157,.12) 1px,transparent 1px);background-size:20px 20px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sb{text-align:left;display:block;width:100%;padding:9px 10px;line-height:1.3}
+.sb b{display:block;font-size:13px}.sb small{color:var(--mu)}
+.sb.on{border-color:var(--ac);background:#173044}
+.sd{margin:10px 0 0;color:var(--mu)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tl{background:#0e1620;border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+.tl small{color:var(--mu);display:block}.tl b{font-size:20px}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.er{color:var(--er)}
+.emg{border-color:var(--er);background:#2a1017}
+.emg pre{margin:0 0 8px;white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,Menlo,monospace}
+.fam div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--ln)}
+.fam div span:last-child{color:var(--ac)}
+.log{max-height:210px;overflow:auto;font-size:12.5px;-webkit-overflow-scrolling:touch}
+.l{padding:3px 0;border-bottom:1px solid #1a2633}.l b{color:var(--mu);font-weight:500}.l.er{color:var(--er)}.l.wn{color:var(--wn)}.l.ok{color:var(--ok)}.l.mu{color:var(--mu)}
+.watch{width:236px;margin:4px auto 10px;padding:12px;background:#2a2f38;border-radius:46px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.watch.m1{border-radius:16px;background:#b9bec8}.watch.m2{border-radius:30px;background:#d4691f;width:250px;padding:15px}
+.scr{position:relative;height:300px;background:#000;border-radius:34px;padding:12px;overflow:hidden;color:#fff}
+.watch.m1 .scr{border-radius:8px}.watch.m2 .scr{border-radius:22px}
+.sc{display:none;height:238px;overflow:auto;-webkit-overflow-scrolling:touch}.sc.on{display:block}
+.top{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.big{text-align:center;margin:6px 0}.big b{font-size:60px;line-height:1}.big small{display:block;color:#aaa}
+.wecg{display:block;width:100%;height:70px}
+.wt{display:grid;grid-template-columns:1fr 1fr;gap:6px}.wt div{background:#14181d;border-radius:10px;padding:7px}.wt small{color:#999;display:block;font-size:11px}.wt b{font-size:18px}
+.tabs{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:4px}
+.tabs button{flex:1;padding:6px 0;min-height:32px;font-size:12px;border-radius:8px;background:#1a1f26;border-color:#2a323c}.tabs button.on{background:#0d4a6b}
+.ov{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(150,10,25,.96);padding:20px 14px;text-align:center;z-index:5}
+.ov b{font-size:46px;display:block}
+.ov button,.sc button{width:100%;margin-top:8px;background:#fff;color:#000;border:0;font-weight:700}
+.set label{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px solid #222}
+.set input[type=range]{width:100%}
+.wb{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.wb .sos{background:var(--er);border-color:var(--er);font-weight:800;color:#fff}
+.mdl{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+canvas.wv{display:block;width:100%;height:36px;margin-top:8px;background:#0e1620;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><img src="icons/icon-192.png" alt="ARIVYON logo" width="46" height="46"><div><h1>ARIVYON</h1><small>Akıllı saat · sağlık ve acil durum simülasyonu</small></div></div>
+<div class="err" id="err" hidden></div>
+<div class="main">
+ <div class="col">
+  <div class="card">
+   <div class="vp" id="vp"><canvas id="cv"></canvas>
+    <div class="chip" id="chip">♥ --</div><div class="rec" id="rec" hidden>● REC 00:00</div><div class="sname" id="sname"></div></div>
+   <div class="ctl">
+    <button id="bp">⏸ Duraklat</button><button id="br">⟲ Baştan</button>
+    <select id="spd"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    <div class="bar"><i id="pb"></i></div>
+   </div>
+   <div class="sd" style="margin-top:6px;font-size:12px">3D görünümü yatay sürükleyerek döndürebilirsiniz. Saat sol kolda; kırmızı insan saldırgandır.</div>
+  </div>
+  <div class="card"><h2>Canlı EKG</h2><canvas id="ecg" class="ecg"></canvas></div>
+  <div class="card"><h2>Senaryolar</h2><div class="sg" id="sg"></div><p class="sd" id="sd"></p></div>
+ </div>
+ <div class="col">
+  <div class="card">
+   <h2>Saat uygulaması</h2>
+   <div class="watch" id="watch"><div class="scr">
+     <div class="sc on" id="s0">
+      <div class="top"><span id="wst" class="ok">NORMAL</span><span id="wrec" class="er" hidden>● REC</span></div>
+      <div class="big"><b id="wh">--</b><small>bpm ♥</small></div><canvas id="wecg" class="wecg"></canvas>
+     </div>
+     <div class="sc" id="s1"><div class="wt">
+      <div><small>SpO₂</small><b id="ws">--</b>%</div><div><small>Ateş</small><b id="wtp">--</b>°C</div>
+      <div><small>Tansiyon</small><b id="wbp">--</b></div><div><small>Hareket</small><b id="wmo">--</b></div>
+      <div><small>Duruş</small><b id="wpo" style="font-size:15px">--</b></div><div><small>Yüksek nabız</small><b id="whi">0</b> sn</div></div></div>
+     <div class="sc" id="s2"><div class="fam" id="wfam"></div><button id="wtest">Test bildirimi gönder</button></div>
+     <div class="sc set" id="s3">
+      <label>Aile bildirimi <input type="checkbox" id="c_fam" checked></label>
+      <label>Ses kaydı <input type="checkbox" id="c_rec" checked></label>
+      <label>Konum paylaşımı <input type="checkbox" id="c_loc" checked></label>
+      <label style="display:block">Kayıt eşiği: <b id="v_thr">176</b> bpm<input type="range" id="r_thr" min="150" max="200" value="176"></label>
+      <label style="display:block">Acil için süre: <b id="v_hold">15</b> sn<input type="range" id="r_hold" min="5" max="40" value="15"></label>
+     </div>
+     <div class="ov" id="wov" hidden><div style="font-weight:700">Düşme algılandı</div><b id="wcd">8</b><div>İyi misiniz? Yanıt gelmezse aileye haber verilir.</div><button id="wok">İyiyim</button></div>
+     <div class="tabs"><button data-s="0" class="on">Kalp</button><button data-s="1">Sağlık</button><button data-s="2">Aile</button><button data-s="3">Ayar</button></div>
+   </div></div>
+   <div class="wb"><button class="sos" id="sos">SOS</button><button id="wcan">Alarmı iptal et</button></div>
+   <div class="mdl"><span style="color:var(--mu)">Saat modeli</span><select id="mdl"><option value="0">Pulse S1 (grafit)</option><option value="1">Pulse X2 (gümüş)</option><option value="2">Pulse Ultra (turuncu)</option></select></div>
+  </div>
+  <div class="card emg" id="em" hidden><h2 class="er">🚨 Acil durum paketi gönderildi</h2><pre id="emb"></pre><button id="emc">Yanlış alarm — iptal et</button></div>
+  <div class="card"><h2>Telemetri</h2>
+   <div class="tg">
+    <div class="tl"><small>Nabız</small><b id="tH">--</b> bpm</div><div class="tl"><small>Oksijen (SpO₂)</small><b id="tS">--</b> %</div>
+    <div class="tl"><small>Vücut ısısı</small><b id="tT">--</b> °C</div><div class="tl"><small>Tansiyon</small><b id="tB">--</b></div>
+    <div class="tl"><small>Hareket</small><b id="tM">--</b></div><div class="tl"><small>Durum</small><b id="tD">--</b></div>
+   </div>
+   <canvas class="wv" id="wv" hidden></canvas>
+  </div>
+  <div class="card"><h2>Aile bireyleri</h2><div class="fam" id="fam"></div></div>
+  <div class="card"><h2>Olay günlüğü</h2><div class="log" id="log"></div></div>
+ </div>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+function showErr(m){var b=$('err');if(b){b.hidden=false;b.textContent=m}}
+window.addEventListener('error',function(e){showErr('Hata: '+(e&&e.message))});
+try{boot()}catch(e){showErr('Başlatma hatası: '+e.message)}
+
+function boot(){
+var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
+var now=function(){return (window.performance&&performance.now)?performance.now():Date.now()};
+var cv=$('cv'),g=cv.getContext('2d');
+if(!g){showErr('Bu tarayıcı Canvas desteklemiyor.');return}
+
+/* ---------- Senaryolar ---------- */
+function ramp(t,a,b,x,y){return x+(y-x)*Math.min(1,Math.max(0,(t-a)/(b-a)))}
+var DEF={hr:72,sp:98,tp:36.6,sy:118,di:76,mo:0,ly:0,ir:0,at:0,sh:0};
+function P(o){var r={fl:0},k;for(k in DEF)r[k]=DEF[k];for(k in o)r[k]=o[k];return r}
+var SC=[
+{n:'1 · Normal gün',d:'Sakin yürüyüş. Tüm değerler normal; aileye bildirim gitmez.',T:60,f:function(t){return P({hr:72+5*Math.sin(t/6),mo:.25})}},
+{n:'2 · Koşu / egzersiz',d:'Nabız 150’ye çıkar ama hareket yüksek olduğu için normal sayılır. Yanlış alarm yok.',T:90,f:function(t){return P({hr:ramp(t,0,30,80,150)-ramp(t,55,85,0,65),tp:ramp(t,0,60,36.7,37.6),sy:ramp(t,0,30,120,150),mo:t<75?.9:.5})}},
+{n:'3 · Uyku',d:'Yatarken nabız 50 civarı. Normal uyku; alarm yok.',T:60,f:function(t){return P({hr:52+3*Math.sin(t/4),sp:96,tp:36.2,sy:105,di:65,ly:1})}},
+{n:'4 · Taşikardi / aritmi',d:'Dinlenirken nabız 165’e çıkar ve düzensizleşir. Aileye uyarı gider.',T:70,f:function(t){return P({hr:ramp(t,8,25,76,165),sp:96,tp:36.8,sy:ramp(t,8,25,120,150),di:ramp(t,8,25,78,95),ir:t>12?.8:0})}},
+{n:'5 · Bradikardi',d:'Nabız 38’e, tansiyon 82/50’ye düşer. Aileye uyarı gider.',T:60,f:function(t){return P({hr:ramp(t,8,22,70,38),sp:94,tp:36.3,sy:ramp(t,8,22,115,82),di:ramp(t,8,22,75,50)})}},
+{n:'6 · Düşme',d:'Yürürken düşüp hareketsiz kalır. 8 sn içinde “İyiyim”e basılmazsa aileye haber verilir.',T:70,f:function(t){return t<12?P({hr:80,mo:.4}):P({hr:108,sp:96,ly:1,mo:0,fl:1})}},
+{n:'7 · Düşük oksijen',d:'SpO₂ %98’den %82’ye düşer. Aileye uyarı gider.',T:70,f:function(t){return P({hr:ramp(t,8,30,78,105),sp:ramp(t,8,30,98,82)})}},
+{n:'8 · Yüksek ateş',d:'Ateş 39,5 °C’ye, nabız 118’e çıkar. Aileye uyarı gider.',T:70,f:function(t){return P({hr:ramp(t,5,40,80,118),tp:ramp(t,5,40,36.8,39.5)})}},
+{n:'9 · Panik atak',d:'Nabız dalgalı biçimde 130 üstüne çıkar, titreme olur. Aileye uyarı gider.',T:70,f:function(t){return t<6?P({hr:78}):P({hr:ramp(t,6,14,78,128)+10*Math.sin(t*.9),sp:97,ir:.3,sh:1})}},
+{n:'10 · Saldırı — uzun süreli 176+',d:'Nabız 176’ya çıkar: arama yapmak yerine ses kaydı başlar. 15 sn sürerse acil durum: konum, ses ve veriler gönderilir.',T:75,f:function(t){return P({hr:t<6?78:ramp(t,6,16,78,178)+(t>16?1.5*Math.sin(t*.7):0),sp:95,mo:t>6?.9:.2,sh:t>8?1:0,at:ramp(t,0,14,3,.75)})}},
+{n:'11 · Saldırı — 180 üstü',d:'Nabız aniden 186’ya fırlar. Kayıt başlar ve 180 aşıldığı anda acil durum paketi gider.',T:60,f:function(t){return P({hr:t<12?80:ramp(t,12,17,80,186),sp:94,mo:t>10?.95:.2,sh:t>12?1:0,at:ramp(t,0,12,3,.75)})}}
+];
+
+/* ---------- Durum ---------- */
+var TS=2.5; /* senaryo zaman hızı: süreler 2,5 kat kısa */
+var set={fam:1,rec:1,loc:1,thr:176,hold:15,HARD:180};
+var S,tgt,t=0,run=1,spd=1,sc=0,cool={},hiT=0,lowT=0,rec=0,recT=0,emg=null,emgLock=0,fallP=null,prevFl=0,hrD=72,jit=0,cph=0,rr=1,acc=0,pulse=0,dirty=1,logs=[],warns=[];
+var fam=[{n:'Anne',st:'—'},{n:'Baba',st:'—'},{n:'Kardeş',st:'—'}];
+var N=240,buf=[],i;for(i=0;i<N;i++)buf.push(0);
+var yaw=-.55,pitch=.2,model=0,wsel=0,ph=0,lastUi=0;
+
+function ecgF(p){function G(c,w,a){var x=(p-c)/w;return a*Math.exp(-x*x)}return G(.18,.04,.12)+G(.37,.012,-.15)+G(.4,.012,1)+G(.43,.012,-.25)+G(.65,.06,.25)}
+function pad(n){return (n<10?'0':'')+n}
+function mmss(s){s=Math.floor(s);return pad(Math.floor(s/60))+':'+pad(s%60)}
+function log(m,l){logs.unshift('<div class="l '+(l||'')+'"><b>'+mmss(t)+'</b> '+m+'</div>');if(logs.length>40)logs.pop();dirty=1}
+function renderFam(){var h='';fam.forEach(function(m){h+='<div><span>'+m.n+'</span><span>'+m.st+'</span></div>'});var a=document.querySelectorAll('.fam');for(var k=0;k<a.length;k++)a[k].innerHTML=h}
+function notify(msg,lv){
+ log(msg,lv);
+ if(!set.fam){log('Aile bildirimi kapalı — mesaj gönderilmedi','mu');return}
+ fam.forEach(function(m,k){m.st='gönderiliyor…';setTimeout(function(){m.st='iletildi ✓';renderFam()},600+k*500);setTimeout(function(){m.st='okudu ✓✓';renderFam()},2600+k*900)});
+ renderFam()}
+function pick(k){
+ sc=k;t=0;S=P(SC[k].f(0));delete S.fl;hrD=Math.round(S.hr);hiT=0;lowT=0;rec=0;recT=0;emg=null;emgLock=0;fallP=null;prevFl=0;cool={};
+ fam.forEach(function(m){m.st='—'});renderFam();
+ $('sname').textContent=SC[k].n;$('sd').textContent=SC[k].d;
+ var b=document.querySelectorAll('.sb');for(var j=0;j<b.length;j++)b[j].className='sb'+(j===k?' on':'');
+ log('Senaryo başladı: '+SC[k].n,'ok');dirty=1}
+function triggerEmg(why){
+ if(emg)return;
+ if(!rec&&set.rec){rec=1;recT=0}
+ emg={t:t,why:why,lat:41.0082,lon:28.9784};
+ notify('🚨 ACİL: '+why+' — konum, ses kaydı ve sağlık verisi gönderildi','er');dirty=1}
+
+/* ---------- Simülasyon adımı ---------- */
+function stepCard(d){
+ cph+=d*S.hr/60/rr;
+ if(cph>=1){cph-=1;rr=1+S.ir*(Math.random()-.5)*1.3;jit=Math.random()-.5;hrD=Math.round(S.hr+jit)}
+ var v=ecgF(cph);pulse=Math.max(0,v);buf.push(v+(Math.random()-.5)*.03);buf.shift()}
+function tick(dt){
+ t+=dt;tgt=SC[sc].f(t*TS);
+ var k,r;for(k in S){r=k==='hr'?1.3:k==='ly'?5:k==='mo'?3:1.2;S[k]+=(tgt[k]-S[k])*Math.min(1,dt*r)}
+ acc+=dt;var guard=0;while(acc>=.02&&guard++<60){acc-=.02;stepCard(.02)}
+ ph+=dt*(3+S.mo*6);
+ var hr=hrD,thr=set.thr;
+ if(emgLock&&hr<thr-5)emgLock=0;
+ /* düşme */
+ if(tgt.fl&&!prevFl&&!fallP){fallP={c:8};log('Düşme algılandı — kullanıcıdan yanıt bekleniyor (8 sn)','wn')}
+ prevFl=tgt.fl;
+ if(fallP){fallP.c-=dt;if(fallP.c<=0){fallP=null;notify('⚠ Düşme sonrası yanıt yok — aile bilgilendirildi','er')}}
+ /* 176 / 180 kuralı */
+ if(hr>=thr&&!emgLock){
+  hiT+=dt;lowT=0;
+  if(!rec&&!emg){if(set.rec){rec=1;recT=0;log('⚠ Nabız '+hr+' ≥ '+thr+': arama yerine SES KAYDI başladı','wn')}else if(!cool.nr){cool.nr=60;log('Nabız eşikte ama ses kaydı ayarı kapalı','wn')}}
+ }else{
+  hiT=Math.max(0,hiT-dt*2);
+  if(rec&&!emg){lowT+=dt;if(lowT>10){rec=0;lowT=0;log('Nabız düştü: kayıt durdu, cihazda saklandı','ok')}}
+ }
+ if(rec)recT+=dt;
+ if(!emg&&!emgLock){
+  if(hr>set.HARD)triggerEmg('Nabız '+set.HARD+' üstüne çıktı ('+hr+' bpm)');
+  else if(hiT>=set.hold)triggerEmg(thr+'+ nabız '+Math.round(hiT)+' sn sürdü');
+ }
+ /* uyarılar */
+ warns=[];
+ if(hr>130&&hr<thr&&S.mo<.5)warns.push(['hi','Dinlenirken yüksek nabız: '+hr+' bpm']);
+ if(hr<45)warns.push(['lo','Çok düşük nabız: '+hr+' bpm']);
+ if(S.sp<90)warns.push(['o2','Düşük oksijen: %'+Math.round(S.sp)]);
+ if(S.tp>38.5)warns.push(['tp','Yüksek ateş: '+S.tp.toFixed(1)+' °C']);
+ for(k in cool)cool[k]-=dt;
+ warns.forEach(function(w){if(!(cool[w[0]]>0)){cool[w[0]]=30;notify('⚠ '+w[1]+' — aile bilgilendirildi','wn')}});
+}
+
+/* ---------- 3D motor (Canvas 2D) ---------- */
+function rx(a){var c=Math.cos(a),s=Math.sin(a);return function(p){return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]}}
+function ry(a){var c=Math.cos(a),s=Math.sin(a);return function(p){return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c]}}
+function rz(a){var c=Math.cos(a),s=Math.sin(a);return function(p){return[p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]]}}
+function tr(x,y,z){return function(p){return[p[0]+x,p[1]+y,p[2]+z]}}
+function boxM(w,h,d,oy){oy=oy||0;var a=w/2,b=h/2,c=d/2,v=[],x,y,z;
+ for(x=-1;x<=1;x+=2)for(y=-1;y<=1;y+=2)for(z=-1;z<=1;z+=2)v.push([x*a,y*b+oy,z*c]);
+ return{v:v,f:[[0,1,3,2],[4,5,7,6],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]]}}
+function sphM(r){var n=8,m=6,v=[],f=[],j,k;
+ for(j=0;j<=m;j++){var th=Math.PI*j/m;for(k=0;k<n;k++){var q=2*Math.PI*k/n;v.push([r*Math.sin(th)*Math.cos(q),r*Math.cos(th),r*Math.sin(th)*Math.sin(q)])}}
+ for(j=0;j<m;j++)for(k=0;k<n;k++){var a=j*n+k,b=j*n+(k+1)%n;f.push([a,b,b+n,a+n])}return{v:v,f:f}}
+function cylM(r,h){var n=10,v=[],f=[],k,c1=[],c2=[];
+ for(k=0;k<n;k++){var a=2*Math.PI*k/n;v.push([r*Math.cos(a),-h/2,r*Math.sin(a)])}
+ for(k=0;k<n;k++){var a2=2*Math.PI*k/n;v.push([r*Math.cos(a2),h/2,r*Math.sin(a2)])}
+ for(k=0;k<n;k++){f.push([k,(k+1)%n,n+(k+1)%n,n+k]);c1.push(k);c2.push(n+k)}
+ f.push(c1);f.push(c2);return{v:v,f:f}}
+function part(m,fns,col,out,em){
+ var Q=m.v.map(function(p){for(var i=0;i<fns.length;i++)p=fns[i](p);return p}),k=Q.length,c=[0,0,0];
+ Q.forEach(function(p){c[0]+=p[0]/k;c[1]+=p[1]/k;c[2]+=p[2]/k});
+ m.f.forEach(function(fc){
+  var q=fc.map(function(i){return Q[i]}),a=q[0],b=q[1],d=q[2],e=q[3];
+  var u=[d[0]-a[0],d[1]-a[1],d[2]-a[2]],w=[e[0]-b[0],e[1]-b[1],e[2]-b[2]];
+  var n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],fx=0,fy=0,fz=0;
+  q.forEach(function(p){fx+=p[0]/q.length;fy+=p[1]/q.length;fz+=p[2]/q.length});
+  if(n[0]*(fx-c[0])+n[1]*(fy-c[1])+n[2]*(fz-c[2])<0)n=[-n[0],-n[1],-n[2]];
+  var l=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2])||1;n=[n[0]/l,n[1]/l,n[2]/l];
+  if(n[2]<=0)return;
+  var s=em?1:.3+.7*Math.max(0,n[0]*.35+n[1]*.55+n[2]*.75);
+  out.push({q:q,z:fz,c:'rgb('+(col[0]*s|0)+','+(col[1]*s|0)+','+(col[2]*s|0)+')'})})}
+var MD=[{c:[78,84,96],round:1},{c:[196,201,210],w:.075},{c:[236,116,44],w:.095}];
+function human(out,o){
+ var L=o.ly*Math.PI/2,hy=.95-.78*o.ly,cam=o.cam,
+  root=[rx(-L),ry(o.yaw||0),tr(o.x||0,hy,o.z||0)].concat(cam);
+ if(o.sh)root.splice(2,0,tr(Math.sin(o.tm*38)*.012,0,0));
+ function A(m,f,c,em){part(m,f.concat(root),c,out,em)}
+ var sw=Math.sin(ph)*(o.ly>.3?0:o.am)*.8,sh=o.shirt,pt=o.pants,sk=o.skin;
+ A(boxM(.36,.55,.2),[tr(0,.33,0)],sh);
+ A(sphM(.12),[tr(0,.78,0)],sk);
+ if(o.heart)A(sphM(.028+.016*o.pulse),[tr(-.08,.46,.11)],[255,60,85],1);
+ [-1,1].forEach(function(s){
+  var l1=s*sw,a1=-l1,l2=Math.abs(l1)*.9,a2=a1-(.15+o.am*.5);
+  A(boxM(.14,.45,.14,-.225),[rx(l1),tr(s*.1,0,0)],pt);
+  A(boxM(.12,.45,.12,-.225),[rx(l2),tr(0,-.45,0),rx(l1),tr(s*.1,0,0)],pt);
+  A(boxM(.12,.06,.2,-.03),[tr(0,-.45,.04),rx(l2),tr(0,-.45,0),rx(l1),tr(s*.1,0,0)],[35,35,40]);
+  A(boxM(.09,.3,.09,-.15),[rx(a1),tr(s*.23,.58,0)],sh);
+  var ch=[rx(a2),tr(0,-.3,0),rx(a1),tr(s*.23,.58,0)];
+  A(boxM(.08,.28,.08,-.14),ch,sk);
+  if(s===1&&o.watch){
+   var m=MD[model],wc=o.wcol;
+   A(boxM(.1,.05,.1),[tr(0,-.2,0)].concat(ch),[30,30,34]);
+   var body=m.round?cylM(.05,.022):boxM(.022,m.w,m.w),scr=m.round?cylM(.038,.022):boxM(.022,m.w-.02,m.w-.02);
+   var pre=m.round?[rz(-Math.PI/2)]:[];
+   A(body,pre.concat([tr(.058,-.2,0)],ch),m.c);
+   A(scr,pre.concat([tr(.07,-.2,0)],ch),wc,1)}
+ })}
+function drawScene(){
+ var d=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+ if(w<2||h<2)return;d=Math.min(2,d);
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ var F=1.65*Math.min(h,w*1.1),Dc=4,cam=[tr(0,-.9,0),ry(yaw),rx(pitch)];
+ function pr(p){var s=F/(Dc-p[2]);return[w/2+p[0]*s,h*.52-p[1]*s]}
+ function W3(p){for(var i=0;i<cam.length;i++)p=cam[i](p);return p}
+ g.strokeStyle='rgba(76,195,255,.18)';g.lineWidth=1;g.beginPath();
+ for(var k=-3;k<=3;k+=.5){var a=pr(W3([k,0,-3])),b=pr(W3([k,0,3])),c=pr(W3([-3,0,k])),e=pr(W3([3,0,k]));g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.moveTo(c[0],c[1]);g.lineTo(e[0],e[1])}
+ g.stroke();
+ var out=[],st=emg?'er':(warns.length||rec||fallP)?'wn':'ok',wcol=st==='er'?((Math.floor(t*4)%2)?[255,50,70]:[120,10,20]):st==='wn'?[255,176,32]:[46,229,157];
+ human(out,{x:0,z:0,yaw:0,ly:S.ly,am:S.ly>.3?0:S.mo*.9,sh:S.sh,tm:t,cam:cam,shirt:[58,128,205],pants:[48,58,92],skin:[226,184,150],watch:1,wcol:wcol,heart:1,pulse:pulse});
+ if(S.at>0)human(out,{x:-S.at,z:0,yaw:Math.PI/2,ly:0,am:.8,sh:0,tm:t,cam:cam,shirt:[165,32,44],pants:[40,40,46],skin:[120,92,80],watch:0,heart:0,pulse:0});
+ out.sort(function(a,b){return a.z-b.z});
+ out.forEach(function(f){g.beginPath();f.q.forEach(function(p,i){var s=pr(p);if(i)g.lineTo(s[0],s[1]);else g.moveTo(s[0],s[1])});g.closePath();g.fillStyle=f.c;g.fill();g.strokeStyle=f.c;g.lineWidth=.7;g.stroke()})}
+function drawE(c,col,thick,grid){
+ var d=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(w<2||h<2)return;
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ var x=c.getContext('2d');if(!x)return;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+ x.strokeStyle=col;x.lineWidth=thick;x.lineJoin='round';x.beginPath();
+ for(var i=0;i<N;i++){var X=i/(N-1)*w,Y=h*.78-buf[i]*h*.6;if(i)x.lineTo(X,Y);else x.moveTo(X,Y)}x.stroke()}
+function drawWv(){
+ var c=$('wv');c.hidden=!rec;if(!rec)return;
+ var d=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(w<2)return;
+ if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.fillStyle='#ff3b4e';
+ for(var i=0;i<w;i+=4){var a=(.2+.8*Math.random())*(.25+S.mo*.75)*h*.9;x.fillRect(i,(h-a)/2,2,a)}}
+
+/* ---------- Arayüz ---------- */
+function ui(){
+ var hr=hrD,st=emg?'er':(warns.length||rec||fallP)?'wn':'ok',tx=st==='er'?'ACİL':st==='wn'?'UYARI':'NORMAL';
+ var ch=$('chip');ch.className='chip '+st;ch.textContent='♥ '+hr+' bpm · '+tx;
+ var rc=$('rec');rc.hidden=!rec;rc.textContent='● REC '+mmss(recT);
+ $('wh').textContent=hr;$('wst').textContent=tx;$('wst').className=st;$('wrec').hidden=!rec;
+ $('ws').textContent=Math.round(S.sp);$('wtp').textContent=S.tp.toFixed(1);$('wbp').textContent=Math.round(S.sy)+'/'+Math.round(S.di);
+ $('wmo').textContent=S.mo>.6?'Yüksek':S.mo>.15?'Orta':'Yok';$('wpo').textContent=S.ly>.5?'Yatıyor':'Ayakta';$('whi').textContent=Math.round(hiT);
+ $('tH').textContent=hr;$('tS').textContent=Math.round(S.sp);$('tT').textContent=S.tp.toFixed(1);$('tB').textContent=Math.round(S.sy)+'/'+Math.round(S.di);
+ $('tM').textContent=$('wmo').textContent;$('tD').textContent=tx;$('tD').className=st;
+ $('pb').style.width=Math.min(100,t*TS/SC[sc].T*100)+'%';
+ $('wov').hidden=!fallP;if(fallP)$('wcd').textContent=Math.max(0,Math.ceil(fallP.c));
+ var em=$('em');em.hidden=!emg;$('vp').className='vp'+(emg?' flash':'');
+ if(emg){
+  var lat=emg.lat+(t-emg.t)*.000004,lon=emg.lon+(t-emg.t)*.000006;
+  $('emb').textContent='Neden: '+emg.why+'\nKonum: '+(set.loc?lat.toFixed(5)+', '+lon.toFixed(5)+' (canlı)':'paylaşım kapalı')+'\nSes: '+(set.rec?'kayıt '+mmss(recT)+' · canlı yükleniyor':'kayıt kapalı')+'\nVeri: nabız '+hr+', SpO₂ %'+Math.round(S.sp)+', ateş '+S.tp.toFixed(1)+', tansiyon '+Math.round(S.sy)+'/'+Math.round(S.di)+'\nAlıcılar: '+fam.map(function(m){return m.n+' ('+m.st+')'}).join(', ')}
+ if(dirty){$('log').innerHTML=logs.join('');dirty=0}}
+
+/* ---------- Olaylar ---------- */
+var sgH='';SC.forEach(function(s,k){var p=s.n.split(' · ');sgH+='<button class="sb" data-i="'+k+'"><b>'+p[0]+'</b><small>'+p[1]+'</small></button>'});
+$('sg').innerHTML=sgH;
+$('sg').addEventListener('click',function(e){var b=e.target;while(b&&b!==this&&!b.getAttribute('data-i'))b=b.parentNode;if(b&&b.getAttribute('data-i')!==null)pick(+b.getAttribute('data-i'))});
+$('bp').onclick=function(){run=!run;this.textContent=run?'⏸ Duraklat':'▶ Devam'};
+$('br').onclick=function(){pick(sc)};
+$('spd').onchange=function(){spd=+this.value};
+$('mdl').onchange=function(){model=+this.value;$('watch').className='watch'+(model?' m'+model:'');log('Saat modeli: '+this.options[this.selectedIndex].text,'mu')};
+var tabs=document.querySelectorAll('.tabs button');
+for(i=0;i<tabs.length;i++)tabs[i].onclick=function(){var s=this.getAttribute('data-s');for(var j=0;j<4;j++){$('s'+j).className='sc'+(j==s?' on':'')+(j==3?' set':'');tabs[j].className=j==s?'on':''}};
+$('c_fam').onchange=function(){set.fam=this.checked?1:0};
+$('c_rec').onchange=function(){set.rec=this.checked?1:0};
+$('c_loc').onchange=function(){set.loc=this.checked?1:0};
+$('r_thr').oninput=function(){set.thr=+this.value;$('v_thr').textContent=this.value};
+$('r_hold').oninput=function(){set.hold=+this.value;$('v_hold').textContent=this.value};
+$('wtest').onclick=function(){notify('Test bildirimi saatten gönderildi','mu')};
+$('wok').onclick=function(){fallP=null;log('Kullanıcı “İyiyim” dedi — düşme alarmı iptal','ok')};
+$('sos').onclick=function(){if(!emg)triggerEmg('Manuel SOS (kullanıcı bastı)')};
+function cancelAll(){
+ if(emg){emg=null;rec=0;hiT=0;emgLock=1;notify('Yanlış alarm — iptal edildi, aileye bildirildi','ok')}
+ else if(fallP){fallP=null;log('Düşme alarmı iptal','ok')}
+ else if(rec){rec=0;hiT=0;emgLock=1;log('Kayıt iptal edildi','ok')}}
+$('wcan').onclick=cancelAll;$('emc').onclick=cancelAll;
+var dr=null;
+cv.addEventListener('pointerdown',function(e){dr=e.clientX;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+cv.addEventListener('pointermove',function(e){if(dr!==null){yaw+=(e.clientX-dr)*.01;dr=e.clientX}});
+['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){dr=null})});
+
+/* ---------- Döngü ---------- */
+pick(0);renderFam();
+var last=now();
+function loop(){
+ try{
+  var n=now(),dt=Math.min(.1,(n-last)/1000);last=n;
+  if(run)tick(dt*spd);
+  drawScene();drawE($('ecg'),'#2ee59d',2);drawE($('wecg'),'#ff4d5e',2);
+  if(n-lastUi>120){lastUi=n;ui();drawWv()}
+ }catch(e){showErr('Çalışma hatası: '+e.message)}
+ raf(loop)}
+loop();
+}
+})();
+</script>
+<script>
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}}catch(e){}
+</script>
+</body>
+</html>
